@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DrawCraft AI Studio</title>
+  <link rel="stylesheet" href="style.css" />
+    <style>
+    /* Responsive Base Styles */
+    body { font-family: "Poppins", sans-serif; margin: 0; background: #f9f9fb; color: #222; }
+
+    .default-template {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; text-align: center; padding: 60px; transition: all 0.3s ease;
+    }
+    .template-title span { color: #7B2FF7; }
+    .template-btn { padding: 12px 24px; background: #7B2FF7; border: none; border-radius: 6px; color: #fff; cursor: pointer; }
+    .template-btn:hover { opacity: 0.9; }
+
+    /* Responsive Canvas Sections */
+    @media (max-width: 768px) {
+      .canvas-area { flex-direction: column; }
+      .canvas-section, .preview-section { width: 100%; }
+    }
+
+    iframe.live-preview { width: 100%; height: 100%; border: none; border-radius: 8px; }
+
+    /* Buttons */
+    .btn-icon, .btn-primary, .btn-secondary {
+      border: none; cursor: pointer; border-radius: 6px; transition: 0.3s;
+    }
+    .btn-primary { background: #7B2FF7; color: white; padding: 10px 16px; }
+    .btn-primary:hover { background: #6320b7; }
+    .btn-secondary { background: #ccc; padding: 8px 14px; }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="workspace">
+      <!-- Left: File Explorer with Frontend/Backend/Database Sections -->
+      <aside class="file-explorer">
+        <div class="explorer-header">
+          <span>DRAWCRAFT-AI-STUDIO</span>
+        </div>
+        <div class="directory-tree">
+          <!-- Frontend Section -->
+          <div class="main-section-item" data-section="frontend">
+            <div class="section-header" onclick="toggleMainSection(this)">
+              <span class="folder-icon">📁</span>
+              <span>Frontend</span>
+              <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+              <div class="folder-item">
+                <div class="folder-header" onclick="toggleFolder(this)">
+                  <span class="folder-icon">📁</span>
+                  <span>Basic Elements</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="folder-content">
+                  <div class="file-item draggable" draggable="true" data-type="header">
+                    <span class="file-icon">📝</span>
+                    <span>Header</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="paragraph">
+                    <span class="file-icon">📄</span>
+                    <span>Paragraph</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="button">
+                    <span class="file-icon">🔘</span>
+                    <span>Button</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="image">
+                    <span class="file-icon">🖼️</span>
+                    <span>Image</span>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-item">
+                <div class="folder-header" onclick="toggleFolder(this)">
+                  <span class="folder-icon">📁</span>
+                  <span>Form Elements</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="folder-content">
+                  <div class="file-item draggable" draggable="true" data-type="form">
+                    <span class="file-icon">📋</span>
+                    <span>Form</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="input">
+                    <span class="file-icon">📝</span>
+                    <span>Input</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="textarea">
+                    <span class="file-icon">📝</span>
+                    <span>Textarea</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="select">
+                    <span class="file-icon">📋</span>
+                    <span>Select</span>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-item">
+                <div class="folder-header" onclick="toggleFolder(this)">
+                  <span class="folder-icon">📁</span>
+                  <span>Layout Elements</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="folder-content">
+                  <div class="file-item draggable" draggable="true" data-type="card">
+                    <span class="file-icon">🃏</span>
+                    <span>Card</span>
+                  </div>
+                  <div class="file-item draggable" draggable="true" data-type="list">
+                    <span class="file-icon">📋</span>
+                    <span>List</span>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-item">
+                <div class="folder-header" onclick="toggleFolder(this)">
+                  <span class="folder-icon">📁</span>
+                  <span>Style Presets</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="folder-content">
+                  <div class="file-item" onclick="applyPreset('modern')">
+                    <span class="file-icon">🎨</span>
+                    <span>Modern</span>
+                  </div>
+                  <div class="file-item" onclick="applyPreset('playful')">
+                    <span class="file-icon">🎨</span>
+                    <span>Playful</span>
+                  </div>
+                  <div class="file-item" onclick="applyPreset('calm')">
+                    <span class="file-icon">🎨</span>
+                    <span>Calm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend Section -->
+          <div class="main-section-item" data-section="backend">
+            <div class="section-header" onclick="toggleMainSection(this)">
+              <span class="folder-icon">📁</span>
+              <span>Backend</span>
+              <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+              <div class="file-item" onclick="showBackendSection()">
+                <span class="file-icon">⚙️</span>
+                <span>Generate Backend</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Database Section -->
+          <div class="main-section-item" data-section="database">
+            <div class="section-header" onclick="toggleMainSection(this)">
+              <span class="folder-icon">📁</span>
+              <span>Database</span>
+              <span class="expand-icon">▼</span>
+            </div>
+            <div class="section-content">
+              <div class="file-item" onclick="showDatabaseSection()">
+                <span class="file-icon">🗃️</span>
+                <span>Generate Schema</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explorer-footer">
+          <button id="generateFrontendBtn" class="btn-primary">Generate Code</button>
+          <textarea id="designPrompt" placeholder="Design prompt..."></textarea>
+        </div>
+      </aside>
+
+      <!-- Middle: Split Canvas and Preview -->
+      <div class="canvas-area">
+        <!-- Left Half: Drag & Drop Canvas -->
+        <div class="canvas-section">
+          <div class="canvas-header">
+            <div class="section-title">
+              <span class="section-icon">🎨</span>
+              <span>Design Canvas</span>
+            </div>
+            <div class="page-controls">
+              <button id="addPageBtn" class="btn-icon">+ Add Page</button>
+              <select id="pageSelect"></select>
+            </div>
+          </div>
+
+          <!-- ✅ Prebuilt Default Template -->
+          <div id="canvas" class="canvas" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <section class="default-template">
+              <div class="template-content">
+                <h1 class="template-title">Welcome to <span>DrawCraft AI Studio</span></h1>
+                <p class="template-subtitle">
+                  Design, build, and deploy your web projects visually with AI assistance.
+                </p>
+                <button class="template-btn" onclick="clearCanvas()">🚀 Get Started</button>
+              </div>
+              <div class="template-art">
+                <div class="template-circle"></div>
+                <div class="template-img">🖼️</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Right Half: Live Preview -->
+        <div class="preview-section">
+          <div class="preview-header">
+            <div class="section-title">
+              <span class="section-icon">👁️</span>
+              <span>Live Preview</span>
+            </div>
+            <div class="preview-controls">
+              <button class="btn-icon" onclick="refreshPreview()">🔄 Refresh</button>
+              <button class="btn-icon" onclick="togglePreviewSize()">⛶ Fullscreen</button>
+            </div>
+          </div>
+          <div class="preview-container">
+            <iframe id="livePreview" class="live-preview"
+              sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+            <div class="preview-placeholder">
+              <div class="placeholder-icon">🖥️</div>
+              <div class="placeholder-text">Preview will appear here</div>
+              <div class="placeholder-hint">Generate code to see live preview</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Code Review Panel -->
+      <aside class="code-review">
+        <div class="review-header">
+          <span>CODE REVIEW</span>
+        </div>
+        <div class="review-container">
+          <!-- Frontend Code Review -->
+          <div id="frontendReview" class="review-section">
+            <div class="review-section-header" onclick="toggleReviewSection(this)">
+              <span>Frontend Code</span>
+              <span class="expand-icon">▼</span>
+            </div>
+            <div class="review-content">
+              <div class="file-change-item">
+                <div class="file-change-header" onclick="toggleFileChange(this)">
+                  <span class="file-icon">📄</span>
+                  <span>main.html</span>
+                  <span class="change-stats">+0 -0</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="file-change-content">
+                  <pre id="frontendHtmlCode" class="code-diff"></pre>
+                </div>
+              </div>
+              <div class="file-change-item">
+                <div class="file-change-header" onclick="toggleFileChange(this)">
+                  <span class="file-icon">📄</span>
+                  <span>style.css</span>
+                  <span class="change-stats">+0 -0</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="file-change-content">
+                  <pre id="frontendCssCode" class="code-diff"></pre>
+                </div>
+              </div>
+              <div class="file-change-item">
+                <div class="file-change-header" onclick="toggleFileChange(this)">
+                  <span class="file-icon">📄</span>
+                  <span>script.js</span>
+                  <span class="change-stats">+0 -0</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="file-change-content">
+                  <pre id="frontendJsCode" class="code-diff"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend Code Review -->
+          <div id="backendReview" class="review-section collapsed">
+            <div class="review-section-header" onclick="toggleReviewSection(this)">
+              <span>Backend Code</span>
+              <span class="expand-icon">▼</span>
+            </div>
+            <div class="review-content">
+              <div class="file-change-item">
+                <div class="file-change-header" onclick="toggleFileChange(this)">
+                  <span class="file-icon">📄</span>
+                  <span>app.py</span>
+                  <span class="change-stats">+0 -0</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="file-change-content">
+                  <pre id="backendCode" class="code-diff"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Database Code Review -->
+          <div id="databaseReview" class="review-section collapsed">
+            <div class="review-section-header" onclick="toggleReviewSection(this)">
+              <span>Database Schema</span>
+              <span class="expand-icon">▼</span>
+            </div>
+            <div class="review-content">
+              <div class="file-change-item">
+                <div class="file-change-header" onclick="toggleFileChange(this)">
+                  <span class="file-icon">📄</span>
+                  <span>schema.sql</span>
+                  <span class="change-stats">+0 -0</span>
+                  <span class="expand-icon">▼</span>
+                </div>
+                <div class="file-change-content">
+                  <pre id="databaseCode" class="code-diff"></pre>
+                </div>
+              </div>
+              <div id="databaseVisualContainer" style="display:none;">
+                <div class="file-change-header">
+                  <span class="file-icon">🗃️</span>
+                  <span>Schema Tree</span>
+                </div>
+                <div id="databaseTree" class="database-tree"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-footer">
+          <div class="review-summary">
+            <span id="reviewFileCount">0 Files</span>
+            <div class="review-actions">
+              <button class="btn-secondary" onclick="undoAll()">Undo All</button>
+              <button class="btn-primary" onclick="keepAll()">Keep All</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Inspector Panel (Bottom) -->
+    <div class="inspector-panel" id="inspectorPanel">
+      <h4>Element Properties</h4>
+      <div id="inspectorEmpty">No element selected. Click on an element to edit its properties.</div>
+      <div id="inspector" style="display:none">
+        <div class="inspector-grid">
+          <label>Type: <span id="propType"></span></label>
+          <label>Text: <input id="propText" /></label>
+          <label>Color: <input id="propColor" type="color" /></label>
+          <label>Background: <input id="propBgColor" type="color" /></label>
+          <label>Font Size: <input id="propFontSize" type="number" min="8" max="72" value="16" />px</label>
+          <label>Width: <input id="propWidth" type="text" placeholder="auto or 200px" /></label>
+          <label>Height: <input id="propHeight" type="text" placeholder="auto or 50px" /></label>
+          <label>Padding: <input id="propPadding" type="text" placeholder="10px" /></label>
+          <label>Margin: <input id="propMargin" type="text" placeholder="5px" /></label>
+        </div>
+        <div class="inspector-buttons">
+          <button id="applyProps">Apply</button>
+          <button id="deleteElem" class="btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Clears the default template on click
+    function clearCanvas() {
+      const canvas = document.getElementById("canvas");
+      canvas.innerHTML = `
+        <div class="canvas-placeholder">
+          <div class="placeholder-icon">🎯</div>
+          <div class="placeholder-text">Drag elements from the left sidebar</div>
+          <div class="placeholder-hint">to build your website visually</div>
+        </div>`;
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

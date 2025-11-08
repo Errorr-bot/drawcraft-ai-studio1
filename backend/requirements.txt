@@ -1,0 +1,6 @@
+flask
+flask-cors
+requests
+sentence-transformers
+torch  # (installed by sentence-transformers, keep for clarity)
+

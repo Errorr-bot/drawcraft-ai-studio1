@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrawCraft Ai Studio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylef.css" />
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="nav__container">
+
+    <!-- ✅ LOGO LEFT -->
+    <div class="nav__logo">
+      <img src="images/bgless-logo.png" class="logo" alt="Draw Craft AI Studio">
+    </div>
+  </div>
+</header>
+
+
+<main class="hero">
+  
+  <div class="hero__inner container">
+
+    <section class="hero__copy">
+      <h1><span>DrawCraft</span> Ai Studio </h1>
+      <p>
+        Build stunning interfaces with the power of AI-generated design.  
+      </p>
+<a href="main.html">
+  <button class="cta">CLICK HERE</button>
+</a>
+    </section>
+
+    <section class="hero__art">
+
+      <svg class="sun-plate" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet">
+        <defs>
+
+          <!-- ✅ NEON PLATE GRADIENT -->
+          <radialGradient id="plateGrad" cx="50%" cy="40%" r="70%">
+            <stop offset="0%" stop-color="#7B2FF7"/>
+            <stop offset="40%" stop-color="#FF5ACD"/>
+            <stop offset="80%" stop-color="#00F0FF"/>
+            <stop offset="100%" stop-color="#0A0F2B"/>
+          </radialGradient>
+
+          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#6a00ff" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <ellipse 
+          cx="350" cy="260" 
+          rx="300" ry="220" 
+          fill="url(#plateGrad)" 
+          filter="url(#softShadow)"
+        />
+      </svg>
+
+      <div class="phone-stack">
+
+        <div class="phone phone--shadow"></div>
+
+        <div class="phone phone--body">
+          <div class="phone__notch"></div>
+
+          <div class="phone__content">
+
+            <div class="mini pill--tiny">BUTTON</div>
+
+            <div class="img-card">
+              <div class="img-card__thumb"></div>
+            </div>
+
+            <div class="search-bar">
+              <span class="search-text">Search...</span>
+              <span class="search-ico">🔍</span>
+            </div>
+
+            <div class="progress-lines">
+              <span></span><span></span><span></span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ✅ FLOATING NEON CHIPS -->
+        <div class="chip chip--avatar"><div class="chip__icon">👤</div></div>
+        <div class="chip chip--home"><div class="chip__icon">🏠</div></div>
+        <div class="chip chip--play"><div class="chip__icon">▶</div></div>
+        <div class="chip chip--pic"><div class="chip__img"></div></div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="scriptf.js"></script>
+</body>
+</html>
